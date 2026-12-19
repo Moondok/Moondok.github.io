@@ -1,0 +1,3 @@
+body {margin:0;background:#141e36;color:#fff9ec}
+main {min-height:100vh;min-height:100svh;background:url('assets/night.svg') center center/cover no-repeat;position:relative}
+h1 {margin:0;position:absolute;top:36%;width:100%;text-align:center;font:normal clamp(3.4rem,8vw,7.8rem)/1.12 Georgia,serif;letter-spacing:-.05em;text-shadow:0 1px 10px #182a5130}

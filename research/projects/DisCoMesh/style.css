@@ -1,0 +1,305 @@
+/* Adapted from Geometry in Style by Threedle. See LICENSE-template.txt. */
+@font-face{font-family:Manrope;src:url("fonts/Manrope-Bold.ttf") format("truetype");font-weight:700;font-display:swap}
+@font-face{font-family:"Source Sans 3";src:url("fonts/SourceSans3-Regular.ttf") format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:"Source Sans 3";src:url("fonts/SourceSans3-Bold.ttf") format("truetype");font-weight:700;font-display:swap}
+
+:root {
+  --buttonshadowsz: 0 4px 0;
+  --buttonshadowbigsz: 0 5px 0;
+  --dropshadow: 3px 3px 15px #23232340;
+  --accent: #303c78;
+  --accent-shaded: #5c66a2;
+  --accentbg: #e8ecfe;
+  --accentbg-shaded: #b3b8db;
+  --notwhite: #f6f6f9;
+  --notwhite-shaded: #b7b7c2;
+  --fore: #333442;
+  --bordrad: 10px;
+  --measure: min(1120px, calc(50vw + 250px));
+}
+* { box-sizing: border-box }
+body {
+  margin: 0;
+  padding: 0 0 40px;
+  background: white;
+  color: var(--fore);
+  font: 400 1.2rem/1.4 "Source Sans 3", system-ui, sans-serif;
+}
+.intro, section, footer { width: var(--measure); margin: 0 auto }
+.intro, h1, h2, button {
+  font-family: Manrope, system-ui, sans-serif;
+  font-weight: 700;
+}
+.intro { container-type: inline-size; padding-top: clamp(24px, 3.5vw, 54px) }
+.titlebox {
+  margin-inline: 2%;
+  padding: .78em .91em 1.24em;
+  background-color: var(--accentbg);
+  background-image: linear-gradient(112deg,#e1efff 0%,#e5eafe 47%,#eee3ff 100%);
+  border: 1px solid #d6dafa;
+  border-radius: var(--bordrad);
+  box-shadow: var(--buttonshadowbigsz) var(--accentbg-shaded), var(--dropshadow);
+  font-size: min(3.28cqi, 37px);
+}
+h1 {
+  text-align: center;
+  margin: 0;
+  line-height: 1.28;
+  color: #2b2e46;
+  font-size: inherit;
+  letter-spacing: -.026em;
+  text-wrap: balance;
+}
+h1 span { color: var(--accent) }
+nav {
+  display: flex;
+  justify-content: center;
+  gap: .54em;
+  position: relative;
+  margin: -1.08em auto 0;
+  font-size: clamp(1rem, 1.32vw, 1.17rem);
+}
+.resource {
+  padding: .44em 1.08em;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: .47em;
+  font: inherit;
+  line-height: 1.12;
+  min-height: 2.72em;
+  color: #fafaff;
+  background: var(--accent);
+  border: none;
+  border-radius: var(--bordrad);
+  box-shadow: var(--buttonshadowsz) var(--accent-shaded), var(--dropshadow);
+  transition: transform .12s, background-color .12s, box-shadow .12s;
+  text-decoration: none;
+}
+svg { height: 1.1em; width: 1.1em; flex: none; vertical-align: middle }
+svg:not([fill]) { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round }
+a.resource:hover {
+  background: #505c99;
+  transform: translateY(1.5px);
+  box-shadow: 0 2px 0 #7078a5, var(--dropshadow);
+}
+.resource:disabled {
+  background: #efeff8;
+  color: #626681;
+  box-shadow: var(--buttonshadowsz) #b9bbd2, var(--dropshadow);
+  opacity: 1;
+  -webkit-text-fill-color: currentColor;
+  cursor: not-allowed;
+  padding: .31em .94em;
+}
+.resource small { display: block; font-size: .63em; margin-top: .18em; white-space: nowrap }
+.authors {
+  color: #303d73;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  width: min(100%, 32em);
+  margin: 23px auto 10px;
+  font-size: clamp(1.1rem, 1.5vw, 1.3rem);
+  gap: 4px 1.38em;
+}
+.authors span { white-space: nowrap }
+.authors a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: #a4acd1;
+  text-underline-offset: .19em;
+  text-decoration-thickness: 1px;
+}
+.authors a:hover, .authors a:focus-visible { color: #564797; text-decoration-color: currentColor }
+sup { color: #535474; font-size: .7em; line-height: 0 }
+.authors sup { margin-left: .09em }
+.affiliations {
+  text-align: center;
+  font-size: clamp(.87rem,1.15vw,1rem);
+  line-height: 1.55;
+}
+.affiliations span { display: inline-block; margin-inline: .39em }
+.affiliations sup { margin-right: .1em }
+.corresponding { margin-top: .3em; font-size: .85em; color: #62627a }
+section { margin-top: clamp(40px, 4vw, 66px) }
+#teaser { margin-top: 28px }
+figure, pre, p { margin: 0 }
+h2 {
+  text-align: center;
+  font-size: clamp(1.65rem,2.6vw,2.3rem);
+  line-height: 1.22;
+  margin: 0 auto .8em;
+  letter-spacing: -.02em;
+  text-wrap: balance;
+}
+.zoom, .zoom img { display: block; width: 100%; height: auto; cursor: zoom-in }
+#teaser img { border-radius: var(--bordrad) }
+.graybox {
+  border: 1px solid #e3e3eb;
+  border-radius: var(--bordrad);
+  box-shadow: var(--buttonshadowsz) var(--notwhite-shaded), var(--dropshadow);
+  background-color: var(--notwhite);
+  padding: 1.2rem 1.6rem;
+}
+figcaption { margin-top: 1.15em }
+.scenepair {
+  display: flex;
+  align-items: center;
+  gap: 2%;
+  margin: 0 auto;
+}
+.scenepair .zoom { width: 49% }
+.citation { position: relative }
+pre { overflow-x: auto; font-size: clamp(.83rem, 1.15vw, 1rem); line-height: 1.52 }
+code { font-family: ui-monospace, "SFMono-Regular", Menlo, monospace }
+#copy {
+  position: absolute;
+  top: .9rem;
+  right: 1.1rem;
+  color: var(--accent);
+  background: var(--notwhite);
+  border: none;
+  border-radius: 6px;
+  padding: .33rem .5rem;
+  cursor: pointer;
+}
+#copy:hover { background: #e3e3ef }
+#copy svg { margin-right: .36em }
+footer { color: #656678; text-align: center; margin-top: 46px; font-size: 1rem }
+footer a { color: var(--accent); text-underline-offset: 3px }
+:focus-visible { outline: 3px solid #7562bb; outline-offset: 4px }
+html:has(dialog[open]) { overflow: hidden }
+dialog {
+  margin: auto;
+  max-height: 92dvh;
+  max-width: 96vw;
+  border: 0;
+  border-radius: 8px;
+  padding: 0;
+  background: white;
+}
+dialog::backdrop { background: #1a1932d9 }
+dialog button {
+  position: fixed; z-index: 1; top: 12px; right: 12px;
+  width: 42px; height: 42px; font: 28px/1 system-ui;
+  color: var(--accent); background: white; border: 0; border-radius: 50%;
+  box-shadow: 1px 2px 12px #20203a40; cursor: pointer;
+}
+.pan { overflow: auto; max-width: 96vw; max-height: 92dvh }
+.pan img { display:block; max-width: 96vw; max-height: 92dvh; cursor: zoom-in }
+.pan.expanded img { max-width: none; max-height: none; cursor: zoom-out }
+@media(max-width:1280px) {
+  :root { --measure: calc(60vw + 160px) }
+}
+@media(max-width:1000px) {
+  :root { --measure: min(91vw, calc(72vw + 50px)) }
+  .titlebox { margin-inline: 0; font-size: 3.43cqi }
+  nav { margin-inline: auto; justify-content: center }
+  .authors { width: min(100%,32em) }
+  .resource { padding-inline: .84em }
+  .resource:disabled { padding-inline: .72em }
+  .affiliations { font-size: .83rem }
+}
+@media(max-width:780px) {
+  :root { --measure: 91vw }
+
+  body { font-size: 1.1rem }
+  .authors { font-size: 1rem; gap: .42em 1.1em }
+  nav { font-size: .88rem; margin-top: -1em }
+  .affiliations { font-size: .81rem }
+  .graybox { padding: 1rem 1.15rem }
+  pre { white-space: pre-wrap; overflow-wrap: anywhere }
+  .citation { padding-top: 2.8rem }
+}
+@media(max-width:620px) {
+  .title-break { display: none }
+  .titlebox { font-size: clamp(20px,5.3vw,27px); padding: .75em .78em 1.26em }
+  nav { display: grid; grid-template-columns: repeat(6,1fr); width: min(94%, 420px); gap: 10px 7px; margin-top: -1.2em }
+  .resource { grid-column: span 2; padding: .45em .22em; min-height: 2.55em; gap: .32em; border-radius: 8px }
+  .resource:disabled { grid-column: span 3; padding: .52em .18em; font-size: .9em }
+  .resource small { display: inline; font-size: .78em }
+  .authors { margin-top: 21px; width: min(100%, 460px); gap: .4em .95em; font-size: clamp(.88rem, 3.65vw, 1rem) }
+  .affiliations span { display: block; margin: .08em 0 }
+  .affiliations { font-size: clamp(.72rem,2.9vw,.84rem); line-height: 1.45 }
+  .graybox { padding: .9rem 1rem }
+  #teaser { margin-top: 20px }
+  body { font-size: 1.04rem }
+  pre { font-size: .78rem }
+  .citation { padding-top: 2.9rem }
+  footer { font-size: .92rem }
+  .scenepair { flex-direction: column; gap: 12px }
+  .scenepair .zoom { width: 86% }
+}
+
+.emails {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .1em 1.3em;
+  font: 400 clamp(.89rem,1.12vw,1.03rem)/1.45 "Source Sans 3", sans-serif;
+  margin: .35em auto 0;
+}
+.emails a { color: var(--accent); text-decoration: none }
+.emails a:hover { text-decoration: underline; text-underline-offset: 3px }
+.benchmarks { padding: 0; overflow: hidden }
+.tablewindow { overflow-x: auto; scrollbar-width: thin }
+.tablewindow:focus-visible { outline-offset: -3px }
+table {
+  width: 100%;
+  border-spacing: 0;
+  font-size: clamp(.93rem,1.2vw,1.12rem);
+  line-height: 1.22;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  background: #fff;
+}
+th, td { padding: .52em .44em; text-align: center; border-bottom: 1px solid #e6e8f2 }
+thead tr:first-child { font: 700 1.01em Manrope, sans-serif; color: var(--accent) }
+thead th { background: #f2f4fc }
+thead tr:first-child th:nth-child(2) { background: #e5edff }
+thead tr:first-child th:last-child { background: #eee9fd; color: #544681 }
+thead tr:nth-child(2) th:nth-child(n+6) { background: #f6f4fc }
+thead tr:nth-child(2) th:nth-child(6), tbody td:nth-child(7) { border-left: 1px solid #d5d8ed }
+thead sub { font-size: .78em }
+thead small { display: inline; margin-left: .18em; font-size: .84em; color: #464e70 }
+tbody th, thead th[rowspan] {
+  position: sticky;
+  left: 0;
+  text-align: left;
+  padding-inline: 1em;
+  border-right: 1px solid #dde0ee;
+}
+tbody th { font-weight: 400; background: #fff }
+tbody tr:hover > * { background: #f6f8ff }
+tbody tr:last-child > * { color: var(--accent); background: #e8ecff; font-weight: 700 }
+.benchmarks u { text-underline-offset: .16em }
+.key, .efficiency figcaption {
+  color: #51556b;
+  text-align: center;
+  font-size: .95rem;
+  line-height: 1.4;
+}
+.key { padding: .75em 1em }
+.swipe { display: none }
+.efficiency { width: min(100%, 850px); margin: 2.35em auto 0 }
+.efficiency figcaption { margin-top: .6em }
+@media(max-width:920px) {
+  .swipe { display: block; color: var(--accent); margin-top: .16em }
+  .emails { font-size: .86rem; gap: .12em .9em }
+}
+@media(max-width:680px) {
+  .emails { display: grid; grid-template-columns: auto auto; font-size: clamp(.72rem,3.15vw,.88rem) }
+  .key, .efficiency figcaption { font-size: .87rem }
+  tbody th, thead th[rowspan] { padding-inline: .64em }
+  .efficiency { margin-top: 1.8em }
+}
+@media(max-width:680px) {
+  .tablewindow { scroll-snap-type: x proximity; scroll-padding-left: 27% }
+  table { table-layout: fixed; width: 173%; font-size: min(3.39vw, .95rem) }
+  .method-col { width: 15.607% }
+  .scaled-col { width: 11.56% }
+  th, td { padding-inline: .1em }
+  thead th[colspan] { scroll-snap-align: start }
+  tbody th, thead th[rowspan] { padding-inline: .48em }
+}

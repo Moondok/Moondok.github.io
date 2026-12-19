@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DisCoMesh: Efficient and Flexible Artist Mesh Generation via Sparse Computation powered Discrete Diffusion</title>
+  <meta name="description" content="DisCoMesh generates artist meshes by denoising semantic parts in parallel. Explore mesh generation, selective editing, level of detail, and scene generation.">
+  <link rel="stylesheet" href="style.css">
+  <script src="site.js" defer></script>
+</head>
+<body>
+  <header class="intro">
+    <div class="titlebox">
+      <h1><span>DisCoMesh:</span> Efficient and Flexible Artist Mesh Generation<br class="title-break"> via Sparse Computation powered Discrete Diffusion</h1>
+    </div>
+    <nav aria-label="Project resources">
+      <!-- Add href attributes to the first three links when their destinations are ready. -->
+      <a class="resource" id="paper">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M13.5 2H5a1.5 1.5 0 0 0-1.5 1.5V21A1.5 1.5 0 0 0 5 22.5h14a1.5 1.5 0 0 0 1.5-1.5V9M13.5 2v7h7z"/><path stroke-width="1.4" d="M8 18.5c-2.4-1.5 5-3.3 7.9-3.1 3.5.4 1.7 3.5-.6 1.7-2.8-2.1-5.5-8.1-4.1-8.7 2.4-1.2-.4 12.4-3.2 10.1Z"/></svg>Paper
+      </a>
+      <a class="resource" id="arxiv">
+        <svg aria-hidden="true" viewBox="0 0 24 24" stroke-width="2.4"><path d="M4 2.5 20 21.5M19 4.5 5.5 20.8M4.5 6.5l5 6.2"/></svg>arXiv
+      </a>
+      <a class="resource" id="code">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.386-1.335-1.755-1.335-1.755-1.09-.745.083-.73.083-.73 1.205.085 1.838 1.237 1.838 1.237 1.07 1.835 2.809 1.305 3.494.998.108-.776.418-1.305.762-1.605-2.665-.3-5.467-1.333-5.467-5.93 0-1.31.465-2.38 1.235-3.22-.125-.304-.535-1.524.115-3.176 0 0 1.008-.322 3.3 1.23.957-.266 1.983-.399 3.003-.403 1.02.004 2.047.137 3.005.403 2.29-1.552 3.297-1.23 3.297-1.23.65 1.652.24 2.872.118 3.175.77.84 1.233 1.91 1.233 3.22 0 4.61-2.808 5.626-5.48 5.92.43.372.814 1.102.814 2.222 0 1.606-.015 2.9-.015 3.293 0 .32.216.694.825.576C20.565 21.796 24 17.3 24 12 24 5.37 18.627 0 12 0Z"/></svg>Code
+      </a>
+      <button class="resource" disabled>
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m12 2 9.5 5.5v10L12 23l-9.5-5.5v-10L12 2Zm0 10.8V23m-9.5-15.5L12 13l9.5-5.5M7.2 4.8l9.6 5.5"/></svg>
+        <span>Weights <small>(Coming soon)</small></span>
+      </button>
+      <button class="resource" disabled>
+        <svg aria-hidden="true" viewBox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="8.5" ry="3.5"/><path d="M3.5 5.5v13c0 4.7 17 4.7 17 0v-13M3.5 12c0 4.7 17 4.7 17 0"/></svg>
+        <span>Data <small>(Coming soon)</small></span>
+      </button>
+    </nav>
+    <div class="authors" aria-label="Authors">
+      <span>Kaixu Chen<sup>1,2</sup></span>
+      <span><a href="https://yinoqifu00.github.io/" target="_blank" rel="noopener noreferrer">Xinyu Lian</a><sup>3,2</sup></span>
+      <span>Weipeng Zhong<sup>4,2</sup></span>
+      <span>Li Luo<sup>5</sup></span>
+      <span><a href="https://daibo.info/" target="_blank" rel="noopener noreferrer">Bo Dai</a><sup>5</sup></span>
+      <span><a href="https://en.auto.ustc.edu.cn/2021/0616/c26828a513169/page.htm" target="_blank" rel="noopener noreferrer">Feng Zhao</a><sup>1,†</sup></span>
+      <span><a href="https://zhaoyanglyu.github.io/" target="_blank" rel="noopener noreferrer">Zhaoyang Lyu</a><sup>2,†</sup></span>
+    </div>
+    <div class="affiliations" aria-label="Affiliations">
+      <div><span><sup>1</sup>University of Science and Technology of China</span>
+        <span><sup>2</sup>Shanghai Artificial Intelligence Laboratory</span></div>
+      <div><span><sup>3</sup>Fudan University</span>
+        <span><sup>4</sup>Shanghai Jiao Tong University</span>
+        <span><sup>5</sup>The University of Hong Kong</span></div>
+      <div class="emails">
+        <a href="mailto:chenkaixu.me@outlook.com">chenkaixu.me@outlook.com</a>
+        <a href="mailto:doubledaibo@gmail.com">doubledaibo@gmail.com</a>
+        <a href="mailto:fzhao956@ustc.edu.cn">fzhao956@ustc.edu.cn</a>
+        <a href="mailto:lvzhaoyang@pjlab.org.cn">lvzhaoyang@pjlab.org.cn</a>
+      </div>
+      <div class="corresponding"><sup>†</sup>Corresponding authors</div>
+    </div>
+  </header>
+
+  <main>
+    <section id="teaser" aria-label="Teaser">
+      <figure>
+        <a href="assets/teaser.webp" class="zoom"><img width="1920" height="1080" src="assets/teaser.webp" alt="DisCoMesh artist meshes including ships, vehicles, characters and the two versions of an eagle wing." fetchpriority="high"></a>
+        <figcaption class="graybox"><strong>Artist-mesh generation and part-level editing with DisCoMesh.</strong> DisCoMesh simultaneously generates semantic parts, producing diverse artist meshes with intricate geometry, clean topology, and inter-part coherence. The eagle on the left illustrates part-level editing: the wing highlighted in pink is regenerated while the geometry and topology of the remaining mesh are preserved.</figcaption>
+      </figure>
+    </section>
+
+    <section id="abstract">
+      <h2>Abstract</h2>
+      <p class="graybox">Meshes used in games and interactive 3D applications require not only accurate geometry, but also clean topology, fine details, and editable semantic parts. However, existing generative methods struggle to produce such assets within a practical computational budget. Motivated by the lack of clear sequential dependencies among semantic parts, we introduce DisCoMesh, a discrete diffusion framework that models artist meshes as sets of parts coupled by sparse global relationships. Each part is canonicalized to utilize the full coordinate vocabulary, preserving fine-grained geometry across scales. A shared discrete diffusion model then denoises all parts simultaneously, removing the need for an artificial part-generation order. To coordinate simultaneous part generation, we introduce a global interaction module that integrates part placement and global geometric context with sparse token-level communication across parts, maintaining coherent connections and spatial relationships. This part-wise formulation enables flexible control over parts, supporting selective part regeneration while preserving the rest of the mesh. Experiments demonstrate that DisCoMesh outperforms existing methods in generation quality, maintains competitive inference speed, and supports diverse downstream applications.</p>
+    </section>
+
+    <section id="method">
+      <h2>Method</h2>
+      <figure>
+        <a href="assets/method.png" class="zoom"><img width="3000" height="1637" src="assets/method.png" loading="lazy" alt="Segmented reference geometry enters an Hourglass Transformer that denoises all part sequences in parallel."></a>
+        <figcaption class="graybox"><strong>Overview of DisCoMesh.</strong> A shared Hourglass Transformer simultaneously denoises part sequences. Part-aware self-attention (PASA) captures within-part dependencies, while part-aware cross-attention (PACA) conditions each part on its canonicalized point cloud. The Global Interaction Module (GIM) combines bounding-box and global point-cloud conditioning with sparse inter-part communication. The bottom row shows the simultaneous denoising process across parts.</figcaption>
+      </figure>
+    </section>
+
+    <section id="qualitative">
+      <h2>Qualitative Comparisons</h2>
+      <figure>
+        <a href="assets/qualitative.png" class="zoom"><img width="3000" height="1930" src="assets/qualitative.png" loading="lazy" alt="Four reference shapes compared with TSSR, MeshMosaic, MeshFlow, MeshSilksong, DeepMesh, FastMesh, MeshRipple and LATO.2, with DisCoMesh close-ups."></a>
+      </figure>
+    </section>
+
+    <section id="quality-inference">
+      <h2>Generation Quality and Inference Efficiency</h2>
+      <div class="benchmarks graybox">
+        <div class="tablewindow" tabindex="0" role="region" aria-label="Scrollable generation quality results">
+          <table aria-label="Quantitative comparison on artist meshes and dense meshes" aria-describedby="metric-key">
+            <colgroup><col class="method-col"></colgroup>
+            <colgroup><col><col class="scaled-col"><col span="3"></colgroup>
+            <colgroup><col><col class="scaled-col"><col span="3"></colgroup>
+            <thead>
+              <tr><th scope="col" rowspan="2">Method</th><th scope="colgroup" colspan="5">Artist Meshes</th><th scope="colgroup" colspan="5">Dense Meshes</th></tr>
+              <tr><th scope="col">CD<sub>ℓ₁</sub> ↓</th><th scope="col">CD<sub>ℓ₂</sub><small>×10³</small> ↓</th><th scope="col">HD ↓</th><th scope="col">|NC| ↑</th><th scope="col">EF1 ↑</th><th scope="col">CD<sub>ℓ₁</sub> ↓</th><th scope="col">CD<sub>ℓ₂</sub><small>×10³</small> ↓</th><th scope="col">HD ↓</th><th scope="col">|NC| ↑</th><th scope="col">EF1 ↑</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">DeepMesh</th><td>0.0107</td><td>0.132</td><td>0.0562</td><td>0.878</td><td>0.373</td><td>0.0143</td><td>0.221</td><td>0.0716</td><td>0.839</td><td>0.109</td></tr>
+              <tr><th scope="row">FastMesh</th><td>0.0204</td><td>0.402</td><td>0.0590</td><td>0.796</td><td>0.131</td><td>0.0207</td><td>0.424</td><td>0.0781</td><td>0.760</td><td>0.033</td></tr>
+              <tr><th scope="row">MeshMosaic</th><td>0.0106</td><td>0.141</td><td>0.0624</td><td>0.884</td><td>0.429</td><td>0.0125</td><td>0.170</td><td>0.0708</td><td>0.855</td><td><u>0.163</u></td></tr>
+              <tr><th scope="row">MeshRipple</th><td>0.0127</td><td>0.203</td><td>0.0673</td><td>0.852</td><td>0.239</td><td>0.0209</td><td>0.494</td><td>0.1054</td><td>0.752</td><td>0.034</td></tr>
+              <tr><th scope="row">MeshSilksong</th><td>0.0121</td><td>0.162</td><td>0.0602</td><td>0.859</td><td>0.236</td><td>0.0171</td><td>0.355</td><td>0.0873</td><td>0.838</td><td>0.078</td></tr>
+              <tr><th scope="row">MeshFlow</th><td>0.0161</td><td>0.197</td><td><u>0.0442</u></td><td>0.797</td><td>0.082</td><td>0.0195</td><td>0.266</td><td>0.0544</td><td>0.754</td><td>0.012</td></tr>
+              <tr><th scope="row">TSSR</th><td><u>0.0090</u></td><td><u>0.099</u></td><td>0.0513</td><td><u>0.917</u></td><td><u>0.536</u></td><td><u>0.0123</u></td><td>0.128</td><td>0.0604</td><td><u>0.895</u></td><td>0.111</td></tr>
+              <tr><th scope="row">LATO.2</th><td>0.0113</td><td>0.111</td><td>0.0448</td><td>0.835</td><td>0.200</td><td>0.0126</td><td><u>0.113</u></td><td><u>0.0472</u></td><td>0.824</td><td>0.068</td></tr>
+              <tr><th scope="row">DisCoMesh</th><td><strong>0.0077</strong></td><td><strong>0.048</strong></td><td><strong>0.0281</strong></td><td><strong>0.934</strong></td><td><strong>0.683</strong></td><td><strong>0.0100</strong></td><td><strong>0.079</strong></td><td><strong>0.0446</strong></td><td><strong>0.920</strong></td><td><strong>0.267</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="key" id="metric-key"><span><strong>Bold</strong> marks the best score and <u>underlining</u> marks the second best.</span><span class="swipe">Scroll horizontally to compare both test sets →</span></div>
+      </div>
+      <figure class="efficiency">
+        <a href="assets/efficiency.png" class="zoom"><img width="2400" height="1125" src="assets/efficiency.png" loading="lazy" alt="Inference time versus face count and EF1 versus Chamfer distance for nine methods, with face counts from 5K to 40K."></a>
+        <figcaption>All inference times were measured on a single NVIDIA A800 GPU.</figcaption>
+      </figure>
+    </section>
+
+    <section id="editing">
+      <h2>Agentic Mesh Editing</h2>
+      <figure>
+        <a href="assets/editing.png" class="zoom"><img width="3000" height="821" src="assets/editing.png" loading="lazy" alt="The agent revises a character’s right arm. The selected part is regenerated, with two further edits illustrated on the right."></a>
+        <figcaption class="graybox"><strong>Agentic mesh editing pipeline and results.</strong> (a) The agent iteratively plans and executes voxel edits, using rendered previews and user feedback. A 3D geometry generator converts the edited voxels into reference geometry, which guides DisCoMesh in regenerating the selected part while preserving the geometry and topology of all unedited parts. (b) Text-guided edits transform a tank barrel into a hammer and a horse head into a goat head with horns.</figcaption>
+      </figure>
+    </section>
+
+    <section id="lod">
+      <h2>LOD Generation</h2>
+      <figure>
+        <a href="assets/lod.png" class="zoom"><img width="3000" height="1586" src="assets/lod.png" loading="lazy" alt="A desk lamp and an armored figure generated at four increasing face budgets."></a>
+      </figure>
+    </section>
+
+    <section id="scenes">
+      <h2>Scene Generation</h2>
+      <figure>
+        <div class="scenepair">
+          <a href="assets/room.webp" class="zoom"><img width="1807" height="1600" src="assets/room.webp" loading="lazy" alt="A furnished room with each mesh part colored separately."></a>
+          <a href="assets/cannon.webp" class="zoom"><img width="1919" height="1059" src="assets/cannon.webp" loading="lazy" alt="A cannon, carriage, wheels, barrels and cannonballs shown with color-coded mesh parts."></a>
+        </div>
+      </figure>
+    </section>
+
+    <section id="bibtex">
+      <h2>BibTeX</h2>
+      <div class="graybox citation">
+        <button id="copy" type="button" aria-label="Copy BibTeX"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="14" rx="2"/><path d="M15 5V4a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h.5"/></svg><span aria-live="polite">Copy</span></button>
+        <pre><code>@misc{chen2026disco,
+  title  = {{DisCoMesh}: Efficient and Flexible Artist Mesh Generation
+            via Sparse Computation powered Discrete Diffusion},
+  author = {Chen, Kaixu and Lian, Xinyu and Zhong, Weipeng and Luo, Li
+            and Dai, Bo and Zhao, Feng and Lyu, Zhaoyang}
+}</code></pre>
+      </div>
+    </section>
+  </main>
+  <footer>
+    This website borrows its <a href="https://github.com/threedle/geometry-in-style/tree/site">template</a> from <a href="https://threedle.github.io/geometry-in-style/">Geometry in Style</a>. Thanks to the authors for sharing their design!
+  </footer>
+  <dialog id="viewer" aria-label="Enlarged figure">
+    <button type="button" aria-label="Close figure" autofocus>×</button>
+    <div class="pan"><img alt=""></div>
+  </dialog>
+</body>
+</html>
