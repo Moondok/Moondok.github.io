@@ -1,16 +1,53 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Kaixu Chen | Research</title>
-  <link rel="stylesheet" href="style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kaixu Chen / Research</title>
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
 </head>
 <body>
-  <main>
-    <p>Research</p>
-    <h1>Kaixu Chen</h1>
-    <a href="projects/DisCoMesh/">DisCoMesh <span aria-hidden="true">→</span></a>
-  </main>
+<header>
+  <div class="prompt"><span class="name-zh" lang="zh-Hans">陈开煦</span><span class="name-en">Kaixu Chen</span>:~#<i aria-hidden="true"></i></div>
+    <button type="button" id="theme" aria-label="Switch to dark mode" title="Switch theme">
+      <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13.2A9.4 9.4 0 0 1 10.8 3 9.2 9.2 0 1 0 21 13.2Z"/></svg>
+      <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4.2 4.2l2 2m11.6 11.6 2 2M4.2 19.8l2-2M17.8 6.2l2-2"/></svg>
+    </button>
+</header>
+<main>
+  <div class="overview">
+  <section aria-labelledby="heading">
+    <h1 id="heading">Intro</h1>
+    <div id="intro"><p>Hi, thanks for stopping by.</p>
+<p>I&#39;m Kaixu Chen, currently doing my PhD at the University of Science and Technology of China, advised by Prof. <a href="https://daibo.info/">Bo Dai</a>. Previously, I received my B.E. from Tongji University.</p>
+<p>My research interests include (Agentic) 3D generation, Agentic Game Creation, and AI-driven Drug Discovery.</p>
+<p>I&#39;m always open to new opportunities and collaborations. Feel free to reach me if interested.</p>
+</div>
+    <nav aria-label="Contact">
+      <a href="mailto:chenkaixu.me@outlook.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4.5" width="20" height="15" rx="2"/><path d="m3 6 9 7 9-7"/></svg>Email</a>
+      <a href="https://github.com/Moondok"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.386-1.335-1.755-1.335-1.755-1.09-.745.083-.73.083-.73 1.205.085 1.838 1.237 1.838 1.237 1.07 1.835 2.809 1.305 3.494.998.108-.776.418-1.305.762-1.605-2.665-.3-5.467-1.333-5.467-5.93 0-1.31.465-2.38 1.235-3.22-.125-.304-.535-1.524.115-3.176 0 0 1.008-.322 3.3 1.23.957-.266 1.983-.399 3.003-.403 1.02.004 2.047.137 3.005.403 2.29-1.552 3.297-1.23 3.297-1.23.65 1.652.24 2.872.118 3.175.77.84 1.233 1.91 1.233 3.22 0 4.61-2.808 5.626-5.48 5.92.43.372.814 1.102.814 2.222 0 1.606-.015 2.9-.015 3.293 0 .32.216.694.825.576C20.565 21.796 24 17.3 24 12 24 5.37 18.627 0 12 0Z"/></svg>GitHub</a>
+    </nav>
+  </section>
+  <canvas width="780" height="780" tabindex="0" aria-label="Trefoil mesh. Drag or use arrow keys to rotate. Double click to reset." title="Drag to rotate · Double click to reset"></canvas>
+  </div>
+  <section id="publications" aria-labelledby="publications-heading">
+    <h2 id="publications-heading">Publications</h2>
+    <article><a class="paper-image" href="https://moondok.github.io/research/projects/DisCoMesh/"><img src="images/discomesh.webp" alt="DisCoMesh artist meshes"></a><div><h3>DisCoMesh: Efficient and Flexible Artist Mesh Generation via Sparse Computation powered Discrete Diffusion <a href="https://moondok.github.io/research/projects/DisCoMesh/">project page</a></h3>
+<p class="authors"><span><strong>Kaixu Chen</strong></span>, <span>Xinyu Lian</span>, <span>Weipeng Zhong</span>, <span>Li Luo</span>, <span>Bo Dai</span>, <span>Feng Zhao<sup>†</sup></span>, <span>Zhaoyang Lyu<sup>†</sup></span></p><p>Manuscript</p>
+</div></article>
+<article><a class="paper-image" href="https://yinoqifu00.github.io/parts-to-sim/"><img src="images/simready.png" alt="From Parts to Sim articulated objects and simulation results"></a><div><h3>From Parts to Sim: Bottom-Up Autoregressive Generation of Sim-Ready 3D Assets <a href="https://yinoqifu00.github.io/parts-to-sim/">project page</a></h3>
+<p class="authors"><span>Xinyu Lian<sup>*</sup></span>, <span>Jian Mao<sup>*</sup></span>, <span>Wanshui Gan<sup>*</sup></span>, <span>Jinghao Yan</span>, <span><strong>Kaixu Chen</strong></span>, <span>Manwen Liao</span>, <span>Weipeng Zhong</span>, <span>Qiao Yu</span>, <span>Yunsong Zhou</span>, <span>Jiafei Cao</span>, <span>Chunhua Shen</span>, <span>Guang Chen<sup>†</sup></span>, <span>Bo Dai<sup>†</sup></span>, <span>Zhaoyang Lyu<sup>†‡</sup></span></p><p>ICLR 2027</p>
+</div></article>
+<article><a class="paper-image" href="https://expmaster.github.io/megaparts_webpage/"><img src="images/megaparts.webp" alt="MegaParts examples of generated objects with up to 300 parts"></a><div><h3>MegaParts: Scaling Part-Aware 3D Object Generation to 300 Parts via Token-Efficient Autoregressive Modeling <a href="https://arxiv.org/pdf/2608.14783">pdf</a> <a href="https://arxiv.org/abs/2608.14783">arXiv</a> <a href="https://expmaster.github.io/megaparts_webpage/">project page</a> <a href="https://github.com/InternRobotics/MeshCoder">GitHub</a></h3>
+<p class="authors"><span>Manwen Liao<sup>*</sup></span>, <span>Xinyu Lian<sup>*</sup></span>, <span>Jian Mao<sup>*</sup></span>, <span><strong>Kaixu Chen</strong></span>, <span>Li Luo</span>, <span>Jinghao Yan</span>, <span>Wanshui Gan</span>, <span>Qiao Yu</span>, <span>Weitian Zhang</span>, <span>Chunhua Shen</span>, <span>Guang Chen<sup>†</sup></span>, <span>Bo Dai<sup>†</sup></span>, <span>Xudong Xu</span>, <span>Zhaoyang Lyu<sup>†</sup></span></p><p>SIGGRAPH Asia 2026</p>
+</div></article>
+    <p class="contributions"><span>* Equal contribution</span><span>† Corresponding author</span><span>‡ Project lead</span></p>
+  </section>
+</main>
+<footer>
+  <span>Inspired by <a href="https://xzhang.dev/">Xiang Zhang</a> &amp; <a href="https://github.com/zx1239856/hugo-theme-console-dark">Console Dark</a></span>
+  <span>© Kaixu Chen</span>
+</footer>
 </body>
 </html>
