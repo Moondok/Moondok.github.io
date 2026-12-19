@@ -4,6 +4,8 @@
 @font-face{font-family:"Source Sans 3";src:url("fonts/SourceSans3-Bold.ttf") format("truetype");font-weight:700;font-display:swap}
 
 :root {
+  color-scheme: light;
+  --page: #fff;
   --buttonshadowsz: 0 4px 0;
   --buttonshadowbigsz: 0 5px 0;
   --dropshadow: 3px 3px 15px #23232340;
@@ -16,12 +18,13 @@
   --fore: #333442;
   --bordrad: 10px;
   --measure: min(1120px, calc(50vw + 250px));
+  background-color: var(--page);
 }
 * { box-sizing: border-box }
 body {
   margin: 0;
   padding: 0 0 40px;
-  background: white;
+  background: var(--page);
   color: var(--fore);
   font: 400 1.2rem/1.4 "Source Sans 3", system-ui, sans-serif;
 }
@@ -32,6 +35,7 @@ body {
 }
 .intro { container-type: inline-size; padding-top: clamp(24px, 3.5vw, 54px) }
 .titlebox {
+  position: relative;
   margin-inline: 2%;
   padding: .78em .91em 1.24em;
   background-color: var(--accentbg);
@@ -41,6 +45,26 @@ body {
   box-shadow: var(--buttonshadowbigsz) var(--accentbg-shaded), var(--dropshadow);
   font-size: min(3.28cqi, 37px);
 }
+#theme {
+  position: absolute;
+  top: -20px;
+  right: -10px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  font-size: 19px;
+  border: 1px solid #cdd4f0;
+  border-radius: 50%;
+  background: #f8f9ff;
+  color: var(--accent);
+  box-shadow: 0 2px 0 #b3b8db, 0 4px 12px #29327024;
+  cursor: pointer;
+}
+#theme:hover { background: #e6eaff }
+#theme:active { transform: translateY(1px) }
+#theme[hidden], .dark .moon, :root:not(.dark) .sun { display: none }
 h1 {
   text-align: center;
   margin: 0;
@@ -194,7 +218,9 @@ dialog button {
 }
 @media(max-width:1000px) {
   :root { --measure: min(91vw, calc(72vw + 50px)) }
-  .titlebox { margin-inline: 0; font-size: 3.43cqi }
+  .intro { padding-top: 35px }
+  #theme { top: -26px; right: -12px; width: 40px; height: 40px; font-size: 17px }
+  .titlebox { margin-inline: 0; font-size: 3.43cqi; padding-top: 22px }
   nav { margin-inline: auto; justify-content: center }
   .authors { width: min(100%,32em) }
   .resource { padding-inline: .84em }
@@ -204,6 +230,7 @@ dialog button {
 @media(max-width:780px) {
   :root { --measure: 91vw }
 
+  #theme { right: -7px }
   body { font-size: 1.1rem }
   .authors { font-size: 1rem; gap: .42em 1.1em }
   nav { font-size: .88rem; margin-top: -1em }
@@ -214,7 +241,7 @@ dialog button {
 }
 @media(max-width:620px) {
   .title-break { display: none }
-  .titlebox { font-size: clamp(20px,5.3vw,27px); padding: .75em .78em 1.26em }
+  .titlebox { font-size: clamp(20px,5.3vw,27px); padding: 22px .78em 1.26em }
   nav { display: grid; grid-template-columns: repeat(6,1fr); width: min(94%, 420px); gap: 10px 7px; margin-top: -1.2em }
   .resource { grid-column: span 2; padding: .45em .22em; min-height: 2.55em; gap: .32em; border-radius: 8px }
   .resource:disabled { grid-column: span 3; padding: .52em .18em; font-size: .9em }
@@ -303,3 +330,77 @@ tbody tr:last-child > * { color: var(--accent); background: #e8ecff; font-weight
   thead th[colspan] { scroll-snap-align: start }
   tbody th, thead th[rowspan] { padding-inline: .48em }
 }
+
+/* Dark palette */
+:root.dark {
+  color-scheme: dark;
+  --page: #101320;
+  --fore: #e1e5f4;
+  --accent: #b5c9ff;
+  --accent-shaded: #7386c0;
+  --accentbg: #282e50;
+  --accentbg-shaded: #424970;
+  --notwhite: #1c2133;
+  --notwhite-shaded: #373e58;
+  --dropshadow: 2px 5px 16px #05071670;
+  --line: #343c55;
+  --muted: #b3bbd4;
+}
+.dark .titlebox {
+  background-image: linear-gradient(112deg, #1d3556, #292f56 47%, #3c2b56);
+  border-color: #48527c;
+}
+.dark h1, .dark h2 { color: #f4f5ff }
+.dark #theme {
+  color: #e0e6ff;
+  background: #2a3250;
+  border-color: #58658e;
+  box-shadow: 0 2px 0 #49567f, 0 5px 12px #090d244d;
+}
+.dark #theme:hover { background: #3b476c }
+.dark a.resource { color: #172144 }
+.dark a.resource:hover {
+  background: #d2dcff;
+  box-shadow: 0 2px 0 #879ad2, var(--dropshadow);
+}
+.dark .resource:disabled {
+  color: #bdc4dc;
+  background: #323852;
+  box-shadow: var(--buttonshadowsz) #505878, var(--dropshadow);
+}
+.dark .authors { color: #c5d4ff }
+.dark .authors a { text-decoration-color: #7383b6 }
+.dark .authors a:is(:hover,:focus-visible) { color: #e2c9ff; text-decoration-color: currentColor }
+.dark sup, .dark .corresponding, .dark footer,
+.dark .key, .dark .efficiency figcaption { color: var(--muted) }
+.dark :focus-visible { outline-color: #c1b2ff }
+.dark .graybox { border-color: var(--line) }
+.dark :is(figcaption, .key) strong { color: #f4f5ff }
+.dark #copy:hover { background: #303a56 }
+
+/* Keep figures on their original light grounds, including transparent areas. */
+.dark .zoom:not(#teaser .zoom) {
+  background: #fff;
+  border-radius: var(--bordrad);
+  padding: clamp(6px, 1vw, 14px);
+}
+.dark .scenepair {
+  gap: 0;
+  background: #fff;
+  border-radius: var(--bordrad);
+}
+.dark dialog::backdrop { background: #060812ed }
+.dark dialog button { color: var(--fore); background: var(--notwhite) }
+
+.dark table, .dark tbody th { background: #181d2d }
+.dark th, .dark td { border-bottom-color: var(--line) }
+.dark thead th { background: #222d46 }
+.dark thead tr:first-child th:nth-child(2) { background: #26395b }
+.dark thead tr:first-child th:last-child { background: #372e53; color: #d4c4ff }
+.dark thead tr:nth-child(2) th:nth-child(n+6) { background: #2b2743 }
+.dark thead tr:nth-child(2) th:nth-child(6),
+.dark tbody td:nth-child(7) { border-left-color: #4a536d }
+.dark thead small { color: #c2cae4 }
+.dark tbody th, .dark thead th[rowspan] { border-right-color: var(--line) }
+.dark tbody tr:hover > * { background: #252e44 }
+.dark tbody tr:last-child > * { color: #d0ddff; background: #293961 }

@@ -1,3 +1,24 @@
+const theme = document.getElementById('theme');
+function syncTheme() {
+  const dark = prefersDark();
+  document.documentElement.classList.toggle('dark', dark);
+  theme.title = dark ? 'Switch to light mode' : 'Switch to dark mode';
+  theme.setAttribute('aria-label', theme.title);
+}
+syncTheme();
+theme.hidden = false;
+theme.addEventListener('click', () => {
+  preference = prefersDark() ? 'light' : 'dark';
+  syncTheme();
+  try { localStorage.setItem(themeKey, preference); } catch {}
+});
+systemTheme.addEventListener('change', syncTheme);
+window.addEventListener('storage', event => {
+  if (event.key !== themeKey && event.key !== null) return;
+  preference = event.newValue;
+  syncTheme();
+});
+
 const viewer = document.getElementById('viewer');
 const pan = viewer.querySelector('.pan');
 const fullImage = pan.querySelector('img');

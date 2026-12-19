@@ -5,12 +5,27 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>DisCoMesh: Efficient and Flexible Artist Mesh Generation via Sparse Computation powered Discrete Diffusion</title>
   <meta name="description" content="DisCoMesh generates artist meshes by denoising semantic parts in parallel. Explore mesh generation, selective editing, level of detail, and scene generation.">
-  <link rel="stylesheet" href="style.css">
-  <script src="site.js" defer></script>
+  <script>
+    // Apply the project preference before the first paint.
+    const themeKey = 'discomesh-theme';
+    const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
+    let preference;
+    try { preference = localStorage.getItem(themeKey); } catch {}
+    function prefersDark() {
+      return preference === 'dark' || (preference !== 'light' && systemTheme.matches);
+    }
+    document.documentElement.classList.toggle('dark', prefersDark());
+  </script>
+  <link rel="stylesheet" href="style.css?v=2">
+  <script src="site.js?v=2" defer></script>
 </head>
 <body>
   <header class="intro">
     <div class="titlebox">
+      <button id="theme" type="button" aria-label="Switch to dark mode" hidden>
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13.2A9.4 9.4 0 0 1 10.8 3 9.2 9.2 0 1 0 21 13.2Z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4.2 4.2l2 2m11.6 11.6 2 2M4.2 19.8l2-2M17.8 6.2l2-2"/></svg>
+      </button>
       <h1><span>DisCoMesh:</span> Efficient and Flexible Artist Mesh Generation<br class="title-break"> via Sparse Computation powered Discrete Diffusion</h1>
     </div>
     <nav aria-label="Project resources">
